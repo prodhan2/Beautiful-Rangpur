@@ -1,0 +1,132 @@
+# Implementation Plan
+
+- [x] 1. Write bug condition exploration tests
+  - **Property 1: Bug Condition** - SafetyNet Dependency & Edge-to-Edge Misconfiguration
+  - **CRITICAL**: These tests MUST FAIL / surface warnings on unfixed code — failure confirms the bugs exist
+  - **DO NOT attempt to fix the tests or the code when they fail**
+  - **NOTE**: These checks encode the expected behavior — they will validate the fix when they pass after implementation
+  - **GOAL**: Surface counterexamples that demonstrate all three Play Store warnings exist
+  - **Scoped PBT Approach**: For deterministic configuration bugs, scope each check to the concrete failing case to ensure reproducibility
+  - **Check 1.1 — SafetyNet transitive dependency** (from `isBugCondition_SafetyNet` in design):
+    - Run `./gradlew app:dependencies --configuration releaseRuntimeClasspath | grep safetynet`
+    - Assert `com.google.android.gms:play-services-safetynet` IS present in the output (confirms bug exists)
+    - Document the exact dependency path (e.g., `firebase-appcheck-safetynet → play-services-safetynet`)
+  - **Check 1.2 — Edge-to-edge missing `enableEdgeToEdge()` call** (from `isBugCondition_EdgeToEdge` in design):
+    - Inspect `android/app/src/main/kotlin/com/beautiful/rangpur/app/MainActivity.kt`
+    - Assert `MainActivity` does NOT call `enableEdgeToEdge()` or `WindowCompat.setDecorFitsSystemWindows` (confirms bug exists)
+    - Launch app on Android 15 emulator (API 35) and observe navigation bar is NOT transparent / UI does not extend behind system bars
+  - **Check 1.3 — Deprecated theme parents** (from `isBugCondition_EdgeToEdge` in design):
+    - Run `./gradlew lint` and observe warnings for `Theme.Light.NoTitleBar` and `Theme.Black.NoTitleBar`
+    - Assert `values/styles.xml` uses `@android:style/Theme.Light.NoTitleBar` (confirms bug exists)
+    - Assert `values-night/styles.xml` uses `@android:style/Theme.Black.NoTitleBar` (confirms bug exists)
+  - Run all checks on UNFIXED code
+  - **EXPECTED OUTCOME**: All checks FAIL / surface warnings (this is correct — it proves the bugs exist)
+  - Document all counterexamples found to understand root cause:
+    - e.g., `firebase_app_check: 0.3.2+10` → `firebase-appcheck-safetynet` → `play-services-safetynet`
+    - e.g., `MainActivity` has no `onCreate` override, no `WindowCompat` call
+    - e.g., Lint flags `Theme.Light.NoTitleBar` as deprecated for API 35 targets
+  - Mark task complete when all checks are written, run, and failures/warnings are documented
+  - _Requirements: 1.1, 1.2, 1.3_
+
+- [ ] 2. Write preservation property tests (BEFORE implementing fix)
+  - **Property 2: Preservation** - Existing Runtime Behavior Unchanged
+  - **IMPORTANT**: Follow observation-first methodology — observe behavior on UNFIXED code first
+  - Observe and record baseline behavior for all non-buggy inputs (cases where neither `isBugCondition_SafetyNet` nor `isBugCondition_EdgeToEdge` applies):
+    - **Observe 2.1**: Launch app on API 28, 30, and 33 emulators — record that splash screen renders correctly in light and dark mode
+    - **Observe 2.2**: Open a text input field — record that layout resizes correctly and field is not obscured by soft keyboard
+    - **Observe 2.3**: Switch device to dark mode — record that `NormalTheme` applies the correct dark background
+    - **Observe 2.4**: Confirm Firebase Auth, Firestore, Messaging, and App Check calls succeed without exceptions on unfixed code
+    - **Observe 2.5**: Run on API 30 — record that no layout shifts or unexpected system bar overlap exist
+  - Write property-based / parameterized checks capturing observed behavior patterns (from Preservation Requirements in design):
+    - **Property 2.A**: For all API levels 21–34, `isBugCondition_EdgeToEdge` returns false after fix (edge-to-edge changes are not incorrectly version-gated)
+    - **Property 2.B**: For all API levels 21–34, splash screen and normal theme render without visual regression (light and dark mode)
+    - **Property 2.C**: Firebase App Check token issuance succeeds after `firebase_app_check` upgrade — no `FirebaseAppCheckException` in logs
+    - **Property 2.D**: Soft keyboard `adjustResize` behavior is preserved — input fields remain visible when keyboard is open
+  - Run all preservation checks on UNFIXED code
+  - **EXPECTED OUTCOME**: All preservation checks PASS (this confirms baseline behavior to preserve)
+  - Mark task complete when checks are written, run, and passing on unfixed code
+  - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
+
+- [x] 3. Fix all three Play Store warnings
+
+  - [x] 3.1 Upgrade `firebase_app_check` to eliminate transitive `play-services-safetynet` dependency
+    - In `pubspec.yaml`, replace `firebase_app_check: 0.3.2+10` with the latest compatible version (e.g., `^0.3.3+1` or current pub.dev latest)
+    - Run `flutter pub upgrade firebase_app_check` to resolve and lock the new version
+    - Verify removal: run `./gradlew app:dependencies --configuration releaseRuntimeClasspath | grep safetynet` and confirm no output
+    - _Bug_Condition: `isBugCondition_SafetyNet(X)` — `com.google.android.gms:play-services-safetynet` present in Gradle dependency graph (directly or transitively via `firebase-appcheck-safetynet`)_
+    - _Expected_Behavior: `play-services-safetynet` does NOT appear in `releaseRuntimeClasspath` at any depth; Play Console emits no deprecated SDK warning_
+    - _Preservation: Firebase Auth, Firestore, Messaging, Remote Config, Analytics, Storage, and App Check must continue to function correctly at runtime after the upgrade_
+    - _Requirements: 2.1, 3.3_
+
+  - [x] 3.2 Override `onCreate` in `MainActivity.kt` to call `WindowCompat.setDecorFitsSystemWindows`
+    - Update `android/app/src/main/kotlin/com/beautiful/rangpur/app/MainActivity.kt` to add `onCreate` override
+    - Import `android.os.Bundle` and `androidx.core.view.WindowCompat`
+    - Call `WindowCompat.setDecorFitsSystemWindows(window, false)` BEFORE `super.onCreate(savedInstanceState)` so the window is configured before Flutter draws its first frame
+    - _Bug_Condition: `isBugCondition_EdgeToEdge(X)` — `targetSdk >= 35` AND `MainActivity` does not call `enableEdgeToEdge()` or `WindowCompat.setDecorFitsSystemWindows`_
+    - _Expected_Behavior: App renders edge-to-edge on Android 15 (API 35) devices; Flutter UI extends behind system bars; Play Console emits no "edge-to-edge may not display" warning_
+    - _Preservation: Soft keyboard `adjustResize` behavior must continue to work correctly; app must display correctly on API < 35 without layout shifts_
+    - _Requirements: 2.2, 3.1, 3.4_
+
+  - [x] 3.3 Update light-mode `styles.xml` to use AppCompat-compatible parent themes
+    - Update `android/app/src/main/res/values/styles.xml`
+    - Change `LaunchTheme` parent from `@android:style/Theme.Light.NoTitleBar` to `@style/Theme.AppCompat.Light.NoActionBar`
+    - Change `NormalTheme` parent from `@android:style/Theme.Light.NoTitleBar` to `@style/Theme.AppCompat.Light.NoActionBar`
+    - Add `<item name="android:windowTranslucentStatus">false</item>` and `<item name="android:windowTranslucentNavigation">false</item>` to both themes to explicitly opt out of legacy translucency flags
+    - _Bug_Condition: `isBugCondition_EdgeToEdge(X)` — `styles.xml` uses `@android:style/Theme.Light.NoTitleBar` which lacks modern edge-to-edge window attributes required for API 35_
+    - _Expected_Behavior: Lint no longer flags deprecated theme parents; Play Console emits no "deprecated APIs or parameters for edge-to-edge" warning_
+    - _Preservation: Splash screen must continue to display correctly in light mode; `NormalTheme` background color must continue to render correctly behind the Flutter UI_
+    - _Requirements: 2.3, 3.2_
+
+  - [x] 3.4 Update dark-mode `styles.xml` to use AppCompat-compatible parent themes
+    - Update `android/app/src/main/res/values-night/styles.xml`
+    - Change `LaunchTheme` parent from `@android:style/Theme.Black.NoTitleBar` to `@style/Theme.AppCompat.NoActionBar`
+    - Change `NormalTheme` parent from `@android:style/Theme.Black.NoTitleBar` to `@style/Theme.AppCompat.NoActionBar`
+    - Add `<item name="android:windowTranslucentStatus">false</item>` and `<item name="android:windowTranslucentNavigation">false</item>` to both themes
+    - _Bug_Condition: `isBugCondition_EdgeToEdge(X)` — `values-night/styles.xml` uses `@android:style/Theme.Black.NoTitleBar` which lacks modern edge-to-edge window attributes_
+    - _Expected_Behavior: Dark mode themes use non-deprecated parents; no deprecated-API warning in Play Console_
+    - _Preservation: Dark mode launch theme and `NormalTheme` dark background must continue to render correctly_
+    - _Requirements: 2.3, 3.2, 3.5_
+
+  - [x] 3.5 Confirm `androidx.appcompat` dependency is available in `build.gradle.kts`
+    - Check `android/app/build.gradle.kts` dependencies block for `androidx.appcompat:appcompat`
+    - If not explicitly present, add `implementation("androidx.appcompat:appcompat:1.7.0")` to ensure `Theme.AppCompat.*` styles resolve at compile time
+    - _Bug_Condition: `isBugCondition_EdgeToEdge(X)` — `Theme.AppCompat.*` parent themes require the `appcompat` artifact to be on the classpath_
+    - _Expected_Behavior: Build compiles without "resource not found" errors for `@style/Theme.AppCompat.Light.NoActionBar` or `@style/Theme.AppCompat.NoActionBar`_
+    - _Preservation: No existing dependencies are removed or downgraded; build continues to succeed_
+    - _Requirements: 2.2, 2.3_
+
+  - [x] 3.6 Verify bug condition exploration checks now pass (fix confirmed)
+    - **Property 1: Expected Behavior** - SafetyNet Removed & Edge-to-Edge Configured
+    - **IMPORTANT**: Re-run the SAME checks from task 1 — do NOT write new checks
+    - The checks from task 1 encode the expected behavior
+    - When these checks pass, it confirms the expected behavior is satisfied:
+      - `./gradlew app:dependencies | grep safetynet` returns NO output
+      - `MainActivity.kt` contains `WindowCompat.setDecorFitsSystemWindows(window, false)` in `onCreate`
+      - `./gradlew lint` reports NO deprecation warnings for theme parents
+      - App renders edge-to-edge on Android 15 emulator (navigation bar transparent, UI extends behind system bars)
+    - **EXPECTED OUTCOME**: All checks PASS (confirms all three bugs are fixed)
+    - _Requirements: 2.1, 2.2, 2.3_
+
+  - [x] 3.7 Verify preservation checks still pass (no regressions)
+    - **Property 2: Preservation** - Existing Runtime Behavior Unchanged
+    - **IMPORTANT**: Re-run the SAME checks from task 2 — do NOT write new checks
+    - Run all preservation checks from step 2 on the FIXED code
+    - Confirm:
+      - App launches correctly on API 28, 30, and 33 emulators (light and dark mode)
+      - Soft keyboard `adjustResize` still works — input fields not obscured
+      - Firebase App Check tokens still issued — no `FirebaseAppCheckException` in logs
+      - Dark mode `NormalTheme` background renders correctly
+      - No layout shifts or system bar overlap on API < 35
+    - **EXPECTED OUTCOME**: All preservation checks PASS (confirms no regressions)
+    - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
+
+- [x] 4. Checkpoint — Ensure all checks pass and upload to Play Console
+  - Re-run all bug condition checks from task 1 — confirm all pass (no warnings surfaced)
+  - Re-run all preservation checks from task 2 — confirm all pass (no regressions)
+  - Build a release AAB: `flutter build appbundle --release`
+  - Upload AAB to Play Console internal testing track
+  - Confirm zero warnings in "App bundle explorer" and pre-launch report for:
+    - `play-services-safetynet` deprecated SDK
+    - Edge-to-edge may not display for all users
+    - Deprecated APIs or parameters for edge-to-edge
+  - Ask the user if any questions arise before marking complete

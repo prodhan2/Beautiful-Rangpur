@@ -1,0 +1,263 @@
+﻿{
+  "project_info": {
+    "project_number": "797614191489",
+    "firebase_url": "https://rangpurcity-default-rtdb.firebaseio.com",
+    "project_id": "rangpurcity",
+    "storage_bucket": "rangpurcity.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797614191489:android:36573e6e86792c28616e80",
+        "android_client_info": {
+          "package_name": "com.butterflydevs.rangpur"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "797614191489-fr958clg40lv6ns2r0ddelcclhg9f41l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.butterflydevs.rangpur",
+            "certificate_hash": "c53305bfeee56520af44914310b27c7c42b2db14"
+          }
+        },
+        {
+          "client_id": "797614191489-fufvs5720s4qrg0g0hcdrhvtbi9bia20.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.butterflydevs.rangpur",
+            "certificate_hash": "f4efc7ecba33b59cbc900bfaa75c0ad3418720fb"
+          }
+        },
+        {
+          "client_id": "797614191489-i7brmfckf2n4gero44lql7kvov31tbur.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.butterflydevs.rangpur",
+            "certificate_hash": "456362b31060c2e4764a286d661b09eeb323789f"
+          }
+        },
+        {
+          "client_id": "797614191489-i7g21ffrjjdadmur38vgtlm3hjeugkns.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.butterflydevs.rangpur",
+            "certificate_hash": "ff8878824cd63198b6ddb53ad7d597e9ef1a99ef"
+          }
+        },
+        {
+          "client_id": "797614191489-t60ll85i3s2pbahdrodji85370koes06.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.butterflydevs.rangpur",
+            "certificate_hash": "e7783683b70be990351f5a14a61d0b7af70c46d2"
+          }
+        },
+        {
+          "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVjIwZ62N53hIz8cjlIdBhuIexsq3FFbU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "797614191489-19kqe65md6c22qv9c5fj35qce0t4p5cp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.butterflydevs.rangpur"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797614191489:android:7e50816f1d6309b0616e80",
+        "android_client_info": {
+          "package_name": "com.butterflydevs.rangpur"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "797614191489-i718iov8n2fpj25rh5dlrj649v7lnhha.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.butterflydevs.rangpur",
+            "certificate_hash": "c53305bfeee56520af44914310b27c7c42b2db14"
+          }
+        },
+        {
+          "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVjIwZ62N53hIz8cjlIdBhuIexsq3FFbU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "797614191489-19kqe65md6c22qv9c5fj35qce0t4p5cp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.butterflydevs.rangpur"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797614191489:android:7dac9fc365355f44616e80",
+        "android_client_info": {
+          "package_name": "com.butterflydevs.rangpur"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "797614191489-ba90ho3i80j261gjudqqsqq7u0sa7m59.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.butterflydevs.rangpur",
+            "certificate_hash": "c53305bfeee56520af44914310b27c7c42b2db14"
+          }
+        },
+        {
+          "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVjIwZ62N53hIz8cjlIdBhuIexsq3FFbU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "797614191489-19kqe65md6c22qv9c5fj35qce0t4p5cp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.butterflydevs.rangpur"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797614191489:android:b52f43d8817e549f616e80",
+        "android_client_info": {
+          "package_name": "com.example.dinaj_city"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "797614191489-gojsf1osbf365nvol3gm7sl5j5sf7qp1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.dinaj_city",
+            "certificate_hash": "c53305bfeee56520af44914310b27c7c42b2db14"
+          }
+        },
+        {
+          "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVjIwZ62N53hIz8cjlIdBhuIexsq3FFbU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "797614191489-19kqe65md6c22qv9c5fj35qce0t4p5cp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.butterflydevs.rangpur"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797614191489:android:7a022cb4a781a7df616e80",
+        "android_client_info": {
+          "package_name": "com.example.rangpur_city"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "797614191489-9m8pu84melv8du7afke3s2up7gk3ce49.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.rangpur_city",
+            "certificate_hash": "c53305bfeee56520af44914310b27c7c42b2db14"
+          }
+        },
+        {
+          "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVjIwZ62N53hIz8cjlIdBhuIexsq3FFbU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "797614191489-d0c75mbvmcgnrrp4egmig0r81jb2fu68.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "797614191489-19kqe65md6c22qv9c5fj35qce0t4p5cp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.butterflydevs.rangpur"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "projects": {
+    "default": "brangpur"
+  },
+  "targets": {
+    "rangpurcity": {
+      "hosting": {
+        "brangpur": [
+          "brangpur"
+        ],
+        "rangpurcity": [
+          "rangpurcity"
+        ],
+        "beautifulrangpur": [
+          "beautifulrangpur"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

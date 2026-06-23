@@ -1,0 +1,182 @@
+name: beautifulrangpur
+description: "Beautiful Rangpur - Local information app for Rangpur district."
+publish_to: 'none'
+
+version: 2.1.7+1019
+
+environment:
+  sdk: ^3.6.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Firebase
+  firebase_core: ^3.13.1
+  firebase_auth: ^5.5.3
+  firebase_ui_auth: ^1.16.1
+  cloud_firestore: ^5.6.9
+  firebase_storage: ^12.4.5
+  firebase_database: ^11.3.5
+  firebase_messaging: ^15.2.5
+  firebase_remote_config: ^5.4.5
+
+  # Google
+  google_sign_in: ^6.3.0
+  google_fonts: ^8.0.2
+
+  # UI
+  lottie: ^3.3.0
+  shimmer: ^3.0.0
+  auto_size_text: ^3.0.0
+  font_awesome_flutter: ^10.7.0
+  photo_view: ^0.15.0
+  cached_network_image: ^3.4.1
+  flutter_svg: ^2.2.0
+  flutter_animate: ^4.5.2
+  animated_text_kit: ^4.3.0
+  flutter_fortune_wheel: ^1.3.2
+  flutter_colorpicker: ^1.1.0
+  iconsax: ^0.0.8
+  dropdown_search: ^6.0.2
+  marquee: ^2.3.0
+
+  # WebView
+  webview_flutter: ^4.4.2
+
+  # Media
+  image_picker: ^1.1.2
+  image: ^4.8.0
+  flutter_image_compress: ^2.3.0
+
+  # PDF & File
+  open_file: ^3.5.10
+  screenshot: ^3.0.0
+
+  # Notifications
+  flutter_local_notifications: ^18.0.0
+  timezone: ^0.10.1
+
+  # Storage & Cache
+  shared_preferences: ^2.3.5
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.0
+
+  # Network
+  http: ^1.3.0
+  connectivity_plus: ^5.0.2
+  dart_jsonwebtoken: ^2.14.3
+
+  # Markdown & HTML
+  flutter_markdown: ^0.7.6+2
+
+
+  # Utilities
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.4
+  intl: 0.20.2
+  package_info_plus: ^8.3.0
+  permission_handler: ^12.0.1
+  fluttertoast: ^8.2.14
+  provider: ^6.1.5+1
+  workmanager: ^0.9.0+3
+  file_saver: ^0.4.0
+  better_player_plus: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: false
+  image_path: "assets/images/ranglogo.webp"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/images/ranglogo.webp"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/ranglogo.webp
+    - assets/images/star.gif
+    - assets/images/banner.png
+    
+    # Payment method images
+    - assets/images/bkash.webp
+    - assets/images/nagad.webp
+    - assets/images/rocket.webp
+
+    # Icons - SVG
+    - assets/images/calender.svg
+    - assets/images/tasbih.svg
+    - assets/images/gaini.svg
+    - assets/images/heart.svg
+    - assets/images/pails.svg
+    - assets/images/surgery.svg
+    - assets/images/liver.svg
+    - assets/images/shopping.svg
+    - assets/images/bus.svg
+    - assets/images/doctor.svg
+    - assets/images/hospital.svg
+    - assets/images/train.svg
+    - assets/images/place.svg
+    - assets/images/diagonestic.svg
+    - assets/images/blood.svg
+    - assets/images/fireservice.svg
+    - assets/images/garivara.svg
+    - assets/images/job.svg
+    - assets/images/nursery.svg
+    - assets/images/resturant.svg
+    - assets/images/sim.svg
+    - assets/images/video.svg
+    - assets/images/electrician.svg
+    - assets/images/flatjomi.svg
+    - assets/images/home.svg
+    - assets/images/light.svg
+    - assets/images/parlar.svg
+    - assets/images/sangbadik.svg
+    - assets/images/teacher.svg
+    - assets/images/website.svg
+    - assets/images/emergency.svg
+    - assets/images/garden.svg
+    - assets/images/hotel.svg
+    - assets/images/marrige.svg
+    - assets/images/police.svg
+    - assets/images/uddogta.svg
+    - assets/images/wifi.svg
+    - assets/images/mad.svg
+
+    # Medical SVGs
+    - assets/images/animalDoctor.svg
+    - assets/images/cancer.svg
+    - assets/images/diabetes.svg
+    - assets/images/homiopathic.svg
+    - assets/images/orthopedic.svg
+    - assets/images/physiotherapy.svg
+    - assets/images/urology.svg
+    - assets/images/azmaBronkaitis.svg
+    - assets/images/children.svg
+    - assets/images/ent.svg
+    - assets/images/medicin.svg
+    - assets/images/pain.svg
+    - assets/images/plasticSurgery.svg
+    - assets/images/dentist.svg
+    - assets/images/eyedoctor.svg
+    - assets/images/neurologi.svg
+    - assets/images/physicalMedicin.svg
+    - assets/images/skin.svg
+
+    # Lottie / JSON animations
+    - assets/images/video.json
+    - assets/images/spin-win.json
+    - assets/images/Coins.json
+    - assets/images/shopping.json
+    - assets/images/help.json
+    - assets/fab.json
+    - assets/notification.json
